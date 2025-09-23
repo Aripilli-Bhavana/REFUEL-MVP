@@ -1,10 +1,7 @@
 import { useState } from "react";
-import { useRouter } from "next/router";
 import { supabase } from "../lib/supabaseClient"; // Make sure you have this file initialized
-import Link from "next/link";
 
 export default function Register() {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,9 +19,7 @@ export default function Register() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: {
-        data: { name },
-      },
+      options: { data: { name } },
     });
 
     setLoading(false);
@@ -35,10 +30,11 @@ export default function Register() {
       alert(
         "Registration successful! Please check your email for verification."
       );
-      router.push("/login"); // Redirect to login page
       setName("");
       setEmail("");
       setPassword("");
+      // Redirect to login page
+      window.location.href = "/login";
     }
   };
 
@@ -76,13 +72,12 @@ export default function Register() {
             {loading ? "Registering..." : "Register"}
           </button>
         </form>
-                <p className="text-sm text-center mt-4">
-                 Already have an account?{" "}
-                 <Link href="/login" className="text-blue-500 hover:underline">
-                 Login here
-                 </Link>
-                </p>
-
+        <p className="text-sm text-center mt-4">
+          Already have an account?{" "}
+          <a href="/login" className="text-blue-500 hover:underline">
+            Login here
+          </a>
+        </p>
       </div>
     </div>
   );

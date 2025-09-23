@@ -1,10 +1,7 @@
 import { useState } from "react";
-import { useRouter } from "next/router";
-import { supabase } from "../lib/supabaseClient";
-import Link from "next/link";
+import { supabase } from "../lib/supabaseClient"; // Make sure you have this file initialized
 
 export default function Login() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +26,8 @@ export default function Login() {
       alert(error.message);
     } else {
       alert("Login successful!");
-      router.push("/dashboard"); // Replace with your post-login page
+      // Redirect to dashboard or desired page
+      window.location.href = "/dashboard";
     }
   };
 
@@ -62,9 +60,9 @@ export default function Login() {
         </form>
         <p className="text-sm text-center mt-4">
           Don’t have an account?{" "}
-          <Link href="/register" className="text-blue-500 hover:underline">
+          <a href="/register" className="text-blue-500 hover:underline">
             Register here
-          </Link>
+          </a>
         </p>
       </div>
     </div>
