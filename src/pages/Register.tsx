@@ -1,20 +1,45 @@
 import { useState } from "react";
-import { saveProfile } from "../lib/localdb";
+import { useRouter } from "next/router";
+import { supabase } from "../lib/supabaseClient"; // Make sure you have this file initialized
+import Link from "next/link";
 
 export default function Register() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email) {
+    if (!name || !email || !password) {
       alert("Please fill in all fields");
       return;
     }
-    saveProfile({ id: crypto.randomUUID(), name, email });
-    alert("Profile saved!");
-    setName("");
-    setEmail("");
+
+    setLoading(true);
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { name },
+      },
+    });
+
+    setLoading(false);
+
+    if (error) {
+      alert(error.message);
+    } else {
+      alert(
+        "Registration successful! Please check your email for verification."
+      );
+      router.push("/login"); // Redirect to login page
+      setName("");
+      setEmail("");
+      setPassword("");
+    }
   };
 
   return (
@@ -36,13 +61,28 @@ export default function Register() {
             onChange={(e) => setEmail(e.target.value)}
             className="w-full border p-2 rounded"
           />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full border p-2 rounded"
+          />
           <button
             type="submit"
-            className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
+            disabled={loading}
+            className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 disabled:opacity-50"
           >
-            Save Profile
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
+                <p className="text-sm text-center mt-4">
+                 Already have an account?{" "}
+                 <Link href="/login" className="text-blue-500 hover:underline">
+                 Login here
+                 </Link>
+                </p>
+
       </div>
     </div>
   );
