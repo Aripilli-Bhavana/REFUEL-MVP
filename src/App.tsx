@@ -18,6 +18,7 @@ import FAQs from "./pages/FAQs";
 
 import NotFound from "./pages/NotFound";
 import Footer from "./components/Footer";
+import Register from "./pages/Register";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,8 @@ const App = () => (
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/faqs" element={<FAQs />} />
                 <Route path="*" element={<NotFound />} />
+                <Route path="/register" element={<Register />} />
+
               </Routes>
             </main>
             <Footer />
